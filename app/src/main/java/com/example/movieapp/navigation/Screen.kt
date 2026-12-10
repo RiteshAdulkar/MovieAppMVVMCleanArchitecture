@@ -1,10 +1,17 @@
 package com.example.movieapp.navigation
 
-sealed class Screen(val route: String) {
-    object Home : Screen("home")
-    object Search : Screen("search")
-    object Favorites : Screen("favorites")
-    object Detail : Screen("detail/{movieId}") {
-        fun createRoute(movieId: String) = "detail/$movieId"
-    }
+import kotlinx.serialization.Serializable
+
+sealed interface Screen {
+    @Serializable
+    data object Home : Screen
+
+    @Serializable
+    data object Search : Screen
+
+    @Serializable
+    data object Favorites : Screen
+
+    @Serializable
+    data class Detail(val movieId: String) : Screen
 }

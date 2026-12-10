@@ -44,7 +44,6 @@ class HomeViewModel @Inject constructor(
     fun toggleFavorite(movie: Movie) {
         viewModelScope.launch {
             toggleFavoriteUseCase(movie)
-            // Update local state
             _state.update { currentState ->
                 val updatedMovies = currentState.movies.map {
                     if (it.id == movie.id) it.copy(isFavorite = !it.isFavorite) else it
